@@ -33,7 +33,28 @@ A hands-on Linux administration project covering Apache HTTP Server installation
 
 ## 🏗️ Architecture
 
-![Apache architecture](diagrams/Architecture.png)
+Users / Web Browser
+        |
+        v
+HTTP Request (Port 80)
+        |
+        v
+Rocky Linux 9 (VirtualBox VM)
+        |
+        v
+Firewalld (Allow HTTP Traffic)
+        |
+        v
+Apache Web Server (httpd)
+        |
+        v
+Document Root (/var/www/html/)
+        |
+        v
+Custom Website (index.html)
+        |
+        v
+HTTP Response to Web Browser
 
 A browser sends an HTTP request over TCP port 80 to a reachable Rocky Linux VM. The firewall permits HTTP traffic and Apache serves `/var/www/html/index.html`. SELinux and filesystem permissions govern access to the content. Internet exposure is not required.
 
