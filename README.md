@@ -60,10 +60,6 @@ Custom Website (index.html)
 HTTP Response to Web Browser
 ```
 
-### Architecture Diagram
-
-![Apache Web Server Architecture](diagrams/Architecture.png)
-
 A browser sends an HTTP request over TCP port 80 to a reachable Rocky Linux VM. The firewall permits HTTP traffic and Apache serves `/var/www/html/index.html`. SELinux and filesystem permissions govern access to the content. Internet exposure is not required.
 
 ## ⚙️ Project Configuration
