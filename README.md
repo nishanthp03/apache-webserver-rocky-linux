@@ -33,6 +33,8 @@ A hands-on Linux administration project covering Apache HTTP Server installation
 
 ## 🏗️ Architecture
 
+Application traffic flow
+
 ```text
 Users / Web Browser
         |
