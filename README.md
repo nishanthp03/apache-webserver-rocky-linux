@@ -164,7 +164,8 @@ With VirtualBox NAT, use a browser inside the VM or configure host port forwardi
 
 ## 📸 Screenshots
 
-Add your own screenshots to the `screenshots/` directory. The following showcase images are commented out until uploaded; the installation guide contains step-specific placeholders.
+<img width="940" height="750" alt="image" src="https://github.com/user-attachments/assets/f65ab4c0-e3c2-41e1-9e33-5c5f7fa3025b" />
+
 
 <!--
 ### Apache service status
