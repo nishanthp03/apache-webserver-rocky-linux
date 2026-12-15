@@ -1,34 +1,70 @@
-# Apache Web Server on Rocky Linux 9
+# 🚀 Apache Web Server Installation and Configuration on Rocky Linux 9
 
-A hands-on Linux administration lab for installing Apache HTTP Server, configuring network access and hosting a custom static HTML page.
+![Rocky Linux](https://img.shields.io/badge/Rocky%20Linux-9-10B981) ![Apache](https://img.shields.io/badge/Apache-HTTP%20Server-D22128) ![Linux](https://img.shields.io/badge/Linux-System%20Administration-FCC624)
 
-## Architecture
+## 📖 Project Overview
+
+A hands-on Linux administration project covering Apache HTTP Server installation, service management, firewall configuration, SELinux, filesystem permissions and hosting a custom static HTML website on Rocky Linux 9 using Oracle VirtualBox.
+
+## 📑 Table of Contents
+
+- [Project Objectives](#-project-objectives)
+- [Architecture](#-architecture)
+- [Project Configuration](#-project-configuration)
+- [Technologies Used](#-technologies-used)
+- [Repository Structure](#-repository-structure)
+- [Prerequisites](#-prerequisites)
+- [Quick Start](#-quick-start)
+- [Deployment Workflow](#-deployment-workflow)
+- [Verification](#-verification)
+- [Access the Application](#-access-the-application)
+- [Screenshots](#-screenshots)
+- [Troubleshooting](#-troubleshooting)
+- [Cleanup](#-cleanup)
+- [Learning Outcomes](#-learning-outcomes)
+- [Future Enhancements](#-future-enhancements)
+
+## 🎯 Project Objectives
+
+- Install Apache using DNF and manage its lifecycle using systemd.
+- Configure firewalld to permit HTTP traffic.
+- Host a custom HTML website with appropriate permissions and SELinux contexts.
+- Verify website accessibility locally and from a reachable client.
+
+## 🏗️ Architecture
 
 ![Apache architecture](diagrams/Architecture.png)
 
-A browser sends an HTTP request over TCP port 80 to a reachable Rocky Linux VM. The firewall permits HTTP traffic, and Apache serves content from `/var/www/html/index.html`. SELinux and filesystem permissions govern access to the content. Internet exposure is not required.
+A browser sends an HTTP request over TCP port 80 to a reachable Rocky Linux VM. The firewall permits HTTP traffic and Apache serves `/var/www/html/index.html`. SELinux and filesystem permissions govern access to the content. Internet exposure is not required.
 
-## Environment
+## ⚙️ Project Configuration
 
 | Component | Configuration |
 |---|---|
-| OS | Rocky Linux 9 |
+| Operating system | Rocky Linux 9 |
 | Virtualization | Oracle VirtualBox |
 | Web server | Apache HTTP Server (`httpd`) |
-| Package manager | DNF |
-| Service manager | systemd |
-| Firewall | firewalld |
-| Security | SELinux |
 | Protocol | HTTP / TCP 80 |
+| Document root | `/var/www/html/` |
+| Website | `index.html` |
+| Directory permissions | 755 |
+| HTML file permissions | 644 |
 
-## Objectives
+## 🛠️ Technologies Used
 
-- Install and manage Apache using DNF and systemd.
-- Permit HTTP traffic through firewalld.
-- Host a custom HTML page and configure permissions and SELinux contexts.
-- Verify local and remote website accessibility.
+| Technology | Purpose |
+|---|---|
+| Rocky Linux | Server operating system |
+| VirtualBox | Virtual machine hosting |
+| Apache HTTP Server | Static website hosting |
+| DNF | Package management |
+| systemd | Service management |
+| firewalld | Network access control |
+| SELinux | Mandatory access control |
+| HTML | Website content |
+| curl | HTTP verification |
 
-## Repository structure
+## 📁 Repository Structure
 
 ```text
 apache-webserver-rocky-linux/
@@ -36,48 +72,118 @@ apache-webserver-rocky-linux/
 ├── installation.md
 ├── diagrams/
 │   └── Architecture.png
-└── screenshots/   # Add your own lab screenshots
+└── screenshots/                 # Add your own lab screenshots
+    ├── 01-system-info.png
+    ├── 02-apache-install.png
+    ├── 03-apache-service.png
+    ├── 04-firewall.png
+    ├── 05-website-content.png
+    ├── 06-permissions-selinux.png
+    ├── 07-local-test.png
+    └── 08-website.png
 ```
 
-## Deployment workflow
+## 📋 Prerequisites
 
-1. Update Rocky Linux and verify network connectivity.
-2. Install Apache and enable its service.
-3. Configure the firewall.
-4. Create the website and configure permissions and SELinux.
-5. Restart Apache and test the website.
+- Rocky Linux 9 VM with network connectivity and access to package repositories.
+- User account with sudo privileges.
+- Web browser inside the VM or on a client that can reach it.
+- Git (optional, for cloning the repository).
 
-Follow the [installation guide](installation.md) for commands, verification and troubleshooting.
+## 🚀 Quick Start
 
-## Verification
+Clone the repository after publishing it under your GitHub account, or download it as a ZIP.
 
 ```bash
+git clone https://github.com/nishanthp03/apache-webserver-rocky-linux.git
+cd apache-webserver-rocky-linux
+```
+
+Follow the [complete installation guide](installation.md) for detailed commands and expected results.
+
+## 🔄 Deployment Workflow
+
+1. Update Rocky Linux packages and verify system information.
+2. Install Apache HTTP Server.
+3. Start and enable the httpd service.
+4. Configure the firewall for HTTP.
+5. Create a custom HTML website.
+6. Configure file permissions and SELinux contexts.
+7. Restart Apache and test locally.
+8. Access the website through a browser.
+
+## ✅ Verification
+
+```bash
+httpd -v
 systemctl is-active httpd
 systemctl is-enabled httpd
 sudo firewall-cmd --list-all
+sudo apachectl configtest
+ls -lZ /var/www/html/index.html
 curl -I http://localhost
 hostname -I
 ```
 
-Open `http://<server-ip>` from a browser that can reach the VM. Expected result: **Welcome to My Apache Web Server!**
+Expected results: Apache is active and enabled, HTTP is allowed in the relevant firewall zone, the configuration test reports `Syntax OK`, and the local HTTP request returns `200 OK`.
 
-## Project results
+## 🌐 Access the Application
 
-<!-- Upload your own screenshots before uncommenting these references.
+Find the VM IP address using `hostname -I`. Open `http://<server-ip>` in a browser that can reach the VM. The expected page displays **Welcome to My Apache Web Server!**
+
+With VirtualBox NAT, use a browser inside the VM or configure host port forwarding (for example, host port 8080 to guest port 80, then browse to `http://localhost:8080` on the host). Bridged or host-only networking may also provide connectivity, depending on configuration.
+
+## 📸 Screenshots
+
+Add your own screenshots to the `screenshots/` directory. The following showcase images are commented out until uploaded; the installation guide contains step-specific placeholders.
+
+<!--
+### Apache service status
 ![Apache service](screenshots/03-apache-service.png)
+
+### Firewall configuration
 ![Firewall configuration](screenshots/04-firewall.png)
+
+### Website output
 ![Website in browser](screenshots/08-website.png)
 -->
 
-## Learning outcomes
+## 🔧 Troubleshooting
 
-Linux package management, service lifecycle management, HTTP networking, firewall administration, file permissions, SELinux and basic web server troubleshooting.
+| Issue | Checks |
+|---|---|
+| Apache fails to start | `sudo apachectl configtest` and `sudo journalctl -u httpd -n 50` |
+| Browser cannot connect | Verify IP, VM networking, active firewall zone and HTTP access |
+| HTTP 403 Forbidden | Check file and directory permissions and SELinux contexts with `ls -lZ` |
+| Default page instead of custom page | Verify `/var/www/html/index.html` and the active document root |
 
-## Future enhancements
+Keep SELinux enabled; restore default contexts using `sudo restorecon -Rv /var/www/html/` if necessary.
 
-- Configure Apache virtual hosts and HTTPS.
-- Enable log monitoring and automate deployment with Ansible.
+## 🧹 Cleanup
 
-## Lab scope
+Optional: on a dedicated lab VM, stop and disable Apache and remove the HTTP firewall rule if it was added solely for this project. Use the same firewall zone used during installation.
 
-This is an HTTP-only learning environment, not a production security baseline. Adapted from the supplied training lab; commands should be verified in your own VM.
+```bash
+sudo systemctl disable --now httpd
+sudo firewall-cmd --permanent --remove-service=http
+sudo firewall-cmd --reload
+```
+
+Back up website content before optionally uninstalling Apache with `sudo dnf remove httpd`. Review the package removal transaction before confirming. Do not remove shared services or firewall rules required by other applications.
+
+## 📚 Learning Outcomes
+
+- Linux package management and service lifecycle administration.
+- HTTP networking and firewall configuration.
+- Static website deployment, file permissions and SELinux contexts.
+- Local and remote connectivity verification and basic troubleshooting.
+
+## 🔮 Future Enhancements
+
+- Configure Apache virtual hosts and HTTPS with TLS certificates.
+- Monitor Apache access and error logs.
+- Automate configuration using Ansible.
+
+---
+
+This is an HTTP-only learning lab, not a production security baseline. Adapted from the supplied training lab. Verify commands and results in your own VM.
